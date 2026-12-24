@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+tests/fixtures/.built/
+*.tgz
+*.zip
+.DS_Store
+bench/.built/

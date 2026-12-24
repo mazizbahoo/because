@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Rows</title><script src="/because.js"></script></head>
+<body>
+<div id="app">
+  <p id="shelf"></p>
+  <section><ul id="days"></ul><p id="open"></p><p id="spaced"></p><p id="highest"></p></section>
+  <label for="name">Display name</label> <input id="name"> <p id="hello"></p>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const get = async (url) => (await fetch(url)).json();
+// A later task, as in every framework that draws after a pause.
+const later = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
+(async () => {
+  const shelf = await get('/api/shelf'), week = await get('/api/week');
+  await later();
+  $('#shelf').textContent = `Shelf ${shelf.shelf}, floor ${shelf.floor}`;
+  // No spaces between the elements, which is what templates and frameworks write.
+  for (const d of week.days) {
+    const li = document.createElement('li');
+    for (const [tag, text] of [['b', d.day], ['i', `${d.high}°`], ['u', `${d.low}°`]]) li.append(Object.assign(document.createElement(tag), { textContent: text }));
+    $('#days').append(li);
+  }
+  // Worked out by the code. The same number is also the floor of the shelf above.
+  $('#open').textContent = `${week.days.filter((d) => d.high > 20).length} warm days`;
+  $('#highest').textContent = `Up to ${Math.max(...week.days.map((d) => d.high))}°`;
+  $('#spaced').append(document.createTextNode('3'), ' ', document.createTextNode('items'));
+  const me = await get('/api/user');
+  $('#name').value = me.name;
+  $('#hello').textContent = `Hello, ${me.name}`;
+  $('#name').oninput = async (e) => { const { value } = e.target; await later(); $('#hello').textContent = `Hello, ${value}`; };
+})();
+</script>
+</body>
+</html>

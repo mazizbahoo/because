@@ -1,0 +1,92 @@
+{
+  "name": "because-why",
+  "version": "0.1.0",
+  "description": "Alt-click anything on a web page and see why it is there: the code that wrote it, the data it came from, the request that fetched it and the click that started it.",
+  "license": "MIT",
+  "author": "Muhammad Aziz Bahoo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mazizbahoo/because.git"
+  },
+  "type": "module",
+  "sideEffects": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/because.js",
+  "jsdelivr": "./dist/because.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./playwright": {
+      "import": {
+        "types": "./dist/playwright.d.ts",
+        "default": "./dist/playwright.js"
+      },
+      "require": {
+        "types": "./dist/playwright.d.cts",
+        "default": "./dist/playwright.cjs"
+      }
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./because.js": "./dist/because.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.cjs",
+    "dist/*.ts",
+    "dist/*.cts",
+    "skill",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "debugging",
+    "devtools",
+    "provenance",
+    "dom",
+    "causality",
+    "playwright",
+    "coding-agents"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && vitest run",
+    "test:e2e": "playwright test",
+    "size": "node scripts/size.mjs",
+    "bench": "npm run bench:accuracy && npm run bench:overhead",
+    "bench:accuracy": "node bench/accuracy/run.ts",
+    "bench:overhead": "node bench/overhead/run.ts",
+    "numbers": "node scripts/numbers.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@jridgewell/trace-mapping": "^0.3.31",
+    "@playwright/test": "1.63.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "axios": "^1.23.0",
+    "esbuild": "^0.28.2",
+    "jquery": "^4.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.63.0",
+    "terser": "^5.51.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
+  }
+}

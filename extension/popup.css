@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#eef3f0, #10302f);
+  --ink: light-dark(#15302d, #e4efea);
+  --soft: light-dark(#4d6763, #a3bdb6);
+  --thread: light-dark(#c0265a, #ff86ab);
+}
+body { margin: 0; width: 290px; background: var(--paper); color: var(--ink); font: 15px/1.45 "Iowan Old Style", Charter, Georgia, serif; }
+main { position: relative; padding: 16px 18px 18px 40px; }
+/* The thread of the panel: whole when Because is on, cut when it is off. */
+main::before { content: ""; position: absolute; left: 19px; top: 28px; bottom: 0; border-left: 2px dashed var(--thread); opacity: .55; }
+main::after { content: ""; position: absolute; left: 14px; top: 21px; width: 8px; height: 8px; border: 2px solid var(--thread); border-radius: 50%; background: var(--paper); }
+.on main::before { border-left-style: solid; opacity: 1; }
+.on main::after { background: var(--thread); }
+h1 { margin: 0; font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+p { margin: 6px 0 0; color: var(--soft); }
+#actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#actions:not(:empty) { margin-top: 14px; }
+button { font: inherit; padding: 6px 14px; border: 1px solid var(--ink); border-radius: 999px; background: none; color: inherit; cursor: pointer; }
+button.main { background: var(--ink); color: var(--paper); }
+button:focus-visible { outline: 2px solid var(--thread); outline-offset: 2px; }

@@ -1,0 +1,87 @@
+{
+ "note": "The first run on the four fresh pages, before anything was changed because of them.",
+ "all": {
+  "elements": 202,
+  "withSource": {
+   "total": 180,
+   "right": 157,
+   "wrong": 8,
+   "unknown": 15
+  },
+  "withoutSource": {
+   "total": 22,
+   "right": 20,
+   "wrong": 2
+  },
+  "confirmed": {
+   "total": 113,
+   "wrong": 4
+  },
+  "likely": {
+   "total": 63,
+   "wrong": 6
+  },
+  "trigger": {
+   "total": 192,
+   "right": 190,
+   "wrong": 0,
+   "unknown": 2
+  }
+ },
+ "fixtures": {
+  "elements": 90,
+  "withSource": {
+   "total": 80,
+   "right": 76,
+   "wrong": 2,
+   "unknown": 2
+  },
+  "withoutSource": {
+   "total": 10,
+   "right": 10,
+   "wrong": 0
+  },
+  "confirmed": {
+   "total": 56,
+   "wrong": 0
+  },
+  "likely": {
+   "total": 28,
+   "wrong": 2
+  },
+  "trigger": {
+   "total": 80,
+   "right": 80,
+   "wrong": 0,
+   "unknown": 0
+  }
+ },
+ "fresh": {
+  "elements": 112,
+  "withSource": {
+   "total": 100,
+   "right": 81,
+   "wrong": 6,
+   "unknown": 13
+  },
+  "withoutSource": {
+   "total": 12,
+   "right": 10,
+   "wrong": 2
+  },
+  "confirmed": {
+   "total": 57,
+   "wrong": 4
+  },
+  "likely": {
+   "total": 35,
+   "wrong": 4
+  },
+  "trigger": {
+   "total": 112,
+   "right": 110,
+   "wrong": 0,
+   "unknown": 2
+  }
+ }
+}

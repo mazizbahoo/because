@@ -1,0 +1,74 @@
+:host {
+  all: initial;
+  --paper: #eef3f0; --lift: #fbfdfb; --ink: #15302d; --soft: #4f6a66; --rule: #c6d4cf; --thread: #c0265a; --hit: #f6d5df;
+  --words: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+  --code: ui-monospace, "Cascadia Code", "SF Mono", Menlo, "DejaVu Sans Mono", Consolas, monospace;
+  display: block !important; position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  max-width: none; max-height: none; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+  overflow: visible; pointer-events: none !important; z-index: 2147483647 !important; transform: none !important; color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :host { --paper: #10302f; --lift: #183c3a; --ink: #e4efea; --soft: #9dbab3; --rule: #2b504c; --thread: #ff86ab; --hit: #5a2f45; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.outline { position: fixed; border: 2px solid var(--thread); border-radius: 3px; }
+.outline.hover { border-style: dashed; }
+.lead { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lead path { fill: none; stroke: var(--thread); stroke-width: 2.5; stroke-linecap: round; }
+.panel {
+  position: fixed; display: flex; flex-direction: column; width: 384px; max-width: calc(100vw - 16px); max-height: min(560px, calc(100vh - 16px));
+  pointer-events: auto; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px 14px 14px 14px;
+  box-shadow: 0 18px 40px -18px rgb(9 40 37 / .55); font: 400 15px/1.4 var(--words); text-align: left; cursor: default; outline: none;
+}
+.sheet { border-radius: 14px 14px 0 0; }
+.sheet.top { border-radius: 0 0 14px 14px; }
+header { display: flex; align-items: flex-start; gap: 8px; padding: 14px 8px 4px 40px; position: relative; }
+h2 { flex: 1; min-width: 0; margin: 0; padding: 4px 0; font: 600 19px/1.3 var(--words); overflow-wrap: anywhere; }
+h2 span { font-weight: 400; color: var(--soft); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 6px; }
+.close { flex: none; width: 34px; height: 34px; font-size: 20px; line-height: 34px; text-align: center; color: var(--soft); }
+.close:hover { color: var(--ink); }
+.body { overflow: auto; padding-bottom: 4px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { position: relative; display: flow-root; }
+/* The thread. Each row draws the piece that leads down to its own knot. */
+li::before, header::before { content: ""; position: absolute; left: 19px; border-left: 2.5px solid var(--thread); }
+header::before { top: 30px; bottom: 0; }
+li::before { top: 0; height: 18px; }
+li.likely::before { border-left-style: dashed; }
+li.lost::before { height: 7px; }
+li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 18px; bottom: 0; border-left: 2.5px solid var(--thread); }
+li.to-likely::after { border-left-style: dashed !important; }
+li.to-lost::after { bottom: 6px; }
+li.lost::after { border-left-color: transparent !important; }
+.knot { position: absolute; left: 14.5px; top: 13px; z-index: 1; width: 11px; height: 11px; border: 2.5px solid var(--thread); border-radius: 50%; background: var(--thread); }
+.likely .knot { background: var(--paper); }
+.lost .knot { background: var(--paper); border-color: var(--soft); border-style: dotted; }
+.row { display: block; width: 100%; padding: 6px 14px 9px 40px; }
+button.row:hover { background: var(--lift); }
+.row > span { display: block; }
+.top { display: flex !important; justify-content: space-between; gap: 12px; color: var(--soft); font-size: 13px; }
+.lost .main { font-style: italic; }
+.main { overflow-wrap: anywhere; }
+.main.code { font: 600 13.5px/1.5 var(--code); }
+.detail, .options { color: var(--soft); overflow-wrap: anywhere; }
+.detail.code, .options { font: 400 12.5px/1.5 var(--code); }
+.options { margin: 4px 0 0; }
+pre { margin: 0 14px 10px 40px; padding: 8px 10px; max-height: 190px; overflow: auto; background: var(--lift); border: 1px solid var(--rule); border-radius: 4px; font: 400 12.5px/1.55 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }
+pre:focus-visible { outline-offset: 0; }
+mark { background: var(--hit); color: inherit; border-radius: 2px; padding: 1px 2px; }
+.lib { color: var(--soft); }
+.note { margin: 6px 14px 0 40px; padding: 0; font-size: 13.5px; color: var(--soft); }
+footer { padding: 10px 14px 12px 40px; }
+footer:empty { padding: 4px; }
+.copy { padding: 6px 14px; background: var(--ink); color: var(--paper); border-radius: 999px; font-size: 14px; }
+footer textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; padding: 8px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: inherit; background: none; border: 1px solid currentColor; border-radius: 6px; resize: vertical; }
+.copy:focus-visible { outline: 2px solid var(--thread); outline-offset: 2px; border-radius: 999px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lead path { animation: pull .28s ease-out; }
+  ol { animation: unroll .42s .12s cubic-bezier(.3, .7, .3, 1) backwards; }
+}
+@keyframes pull { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }

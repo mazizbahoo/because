@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Because",
+  "version": "0.0.0",
+  "description": "Alt-click anything on a web page and see why it is there: the code, the data, the request and the click behind it.",
+  "minimum_chrome_version": "111",
+  "permissions": ["activeTab", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Because",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

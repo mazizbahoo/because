@@ -1,0 +1,38 @@
+{
+ "writes": 10000,
+ "rounds": 12,
+ "browser": "Chromium 159.0.8154.112",
+ "computer": "4 × Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "results": [
+  {
+   "name": "textContent on 1,000 elements, 10 times each",
+   "withoutMs": 12.5,
+   "withMs": 71.5,
+   "extraMicrosecondsEach": 5.9
+  },
+  {
+   "name": "create an element, set its text, append it",
+   "withoutMs": 33.1,
+   "withMs": 116.4,
+   "extraMicrosecondsEach": 8.3
+  },
+  {
+   "name": "innerHTML with three elements",
+   "withoutMs": 100.3,
+   "withMs": 173.6,
+   "extraMicrosecondsEach": 7.3
+  },
+  {
+   "name": "setAttribute",
+   "withoutMs": 7.6,
+   "withMs": 73.8,
+   "extraMicrosecondsEach": 6.6
+  },
+  {
+   "name": "no writes, 10,000 reads of textContent",
+   "withoutMs": 0.7,
+   "withMs": 0.7,
+   "extraMicrosecondsEach": 0
+  }
+ ]
+}

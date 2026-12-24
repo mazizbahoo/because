@@ -1,0 +1,7 @@
+{
+  "goods": [
+    { "id": "ribbon", "name": "Linen ribbon", "price": 3.2, "unit": "2 metres" },
+    { "id": "buttons", "name": "Brass buttons", "price": 6.75, "unit": "card of 8" },
+    { "id": "shears", "name": "Tailor’s shears", "price": 48, "unit": "25 cm" }
+  ]
+}

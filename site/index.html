@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Because: ask a web page why it shows something</title>
+  <meta name="description" content="Alt-click anything on a web page and see the code that wrote it, the data it came from, the request that fetched it and the click that started it.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="finder.js"></script>
+  <script src="because.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="./"><img src="icon.svg" alt="" width="28" height="28">Because</a>
+    <nav><a href="#use">Use it</a> <a href="#sure">How sure it is</a> <a href="https://github.com/mazizbahoo/because">GitHub</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>This shop has four bugs. Ask it why.</h1>
+        <p class="for-mouse">Hold <kbd>Alt</kbd> (<kbd>Option</kbd> on a Mac) and click anything on this page. You see the code that put it there, the data it came from, the request that fetched it, and what started that.</p>
+        <p class="for-touch">Press and hold anything on this page. You see the code that put it there, the data it came from, the request that fetched it, and what started that.</p>
+      </div>
+      <div class="bugs">
+        <h2 id="found" aria-live="polite">Four things to ask about</h2>
+        <ul>
+          <li id="bug-greeting"><p>The greeting on the shop sign</p>
+            <p class="cause" hidden>The code reads <code>firstName</code>. The data calls it <code>first_name</code>.</p><button type="button" data-fix="greeting" hidden>Fix it</button></li>
+          <li id="bug-price"><p>The price, after you pick indigo</p>
+            <p class="cause" hidden>The code is fine. The price in <code>thread-indigo.json</code> is 0.</p><button type="button" data-fix="price" hidden>Fix it</button></li>
+          <li id="bug-stock"><p>The ribbon that is sold out with 12 left</p>
+            <p class="cause" hidden>Last night’s stock is laid over today’s, so the old number wins.</p><button type="button" data-fix="stock" hidden>Fix it</button></li>
+          <li id="bug-picture"><p>The buttons that look like ribbon</p>
+            <p class="cause" hidden>Photos are matched to goods by position, and the two lists are in a different order.</p><button type="button" data-fix="picture" hidden>Fix it</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="shop" aria-label="The shop">
+      <header><p class="sign">Selvedge &amp; Daughters</p><p id="greeting"></p><p id="basket" aria-live="polite">Your basket is empty</p></header>
+      <div class="floor">
+        <article class="thread">
+          <img id="thread-picture" alt="A spool of sewing thread" width="320" height="300">
+          <div>
+            <h2>Sewing thread</h2>
+            <p id="thread-colour"></p>
+            <p class="price" id="thread-price"></p>
+            <fieldset>
+              <legend>Colour</legend>
+              <label><input type="radio" name="colour" value="madder" checked>Madder</label>
+              <label><input type="radio" name="colour" value="indigo">Indigo</label>
+              <label><input type="radio" name="colour" value="weld">Weld</label>
+            </fieldset>
+            <button type="button" id="add" class="main">Add to basket</button>
+          </div>
+        </article>
+        <ul id="goods"></ul>
+      </div>
+    </section>
+    <template id="item"><li><img alt="" width="160" height="120"><div><h3></h3><p class="unit"></p><p><span class="price"></span> <span class="left"></span> <strong class="sold-out" hidden>Sold out</strong></p></div></li></template>
+    <p class="aside">The shop is <a href="shop.js">one plain JavaScript file</a> and a few JSON files. Because is a second script on the same page. Nothing is sent anywhere.</p>
+
+    <section id="use">
+      <h2>Use it on your own page</h2>
+      <div class="ways">
+        <div>
+          <h3>As a script</h3>
+          <p>Put it before every other script, while you develop. <a href="because.js" download>Download because.js</a> (<!-- numbers:size -->25 kB gzipped<!-- /numbers -->) or install <code>because-why</code> from npm.</p>
+          <div class="code"><pre id="code-script">&lt;script src="because.js"&gt;&lt;/script&gt;</pre><button type="button" data-copy="#code-script">Copy</button></div>
+        </div>
+        <div>
+          <h3>As a Chrome extension</h3>
+          <p>It is off until you turn it on for a site. <a href="because-extension.zip" download>Download the extension</a>, unzip it, open <code>chrome://extensions</code>, turn on Developer mode and choose “Load unpacked”.</p>
+        </div>
+        <div>
+          <h3>From a test or a coding agent</h3>
+          <p>The Playwright helper gives the same answer as an object or as short text. A skill file for agents is in the package.</p>
+          <div class="code"><pre id="code-playwright">import { asText, install, why } from 'because-why/playwright';
+
+await install(page);
+await page.goto('http://localhost:5173');
+console.log(asText(await why(page, '#price')));</pre><button type="button" data-copy="#code-playwright">Copy</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sure">
+      <h2>How sure it is</h2>
+      <dl>
+        <div class="confirmed"><dt>Confirmed</dt><dd>Because saw the data arrive and saw the code write the value while it was being handled.</dd></div>
+        <div class="likely"><dt>Likely</dt><dd>The value matches one field, but the link between them wasn’t seen. This is usual with React and Vue, which write to the page a moment later.</dd></div>
+        <div class="unknown"><dt>I can’t tell</dt><dd>Several fields fit, or none does. Because lists them or says so, and doesn’t pick one.</dd></div>
+      </dl>
+      <p><!-- numbers:sentence -->On 223 labelled elements across 12 pages, it said “confirmed” 129 times and was wrong 0 times. It said “likely” 70 times and was wrong 5 times.<!-- /numbers --> <a href="https://github.com/mazizbahoo/because/tree/main/bench">See how that was measured</a>, and what it got wrong.</p>
+    </section>
+
+    <section id="limits">
+      <h2>What it can’t see</h2>
+      <ul>
+        <li>Anything that was written before Because started, so load it first.</li>
+        <li>Pixels in a canvas, styles, and layout.</li>
+        <li>Data that arrives through a WebSocket, a worker or a form post.</li>
+        <li>The code on your server. The trail starts at the response.</li>
+        <li>Which field a calculated number came from, when the result no longer looks like any field.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Because is free software under the MIT licence, made by Muhammad Aziz Bahoo. It stands on earlier work: the <a href="https://faculty.washington.edu/ajko/papers/Ko2008JavaWhyline.pdf">Whyline</a> from Carnegie Mellon asked programs “why” questions in 2004.</p>
+  </footer>
+  <script src="shop.js"></script>
+</body>
+</html>
